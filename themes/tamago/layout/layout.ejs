@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="<%= config.language || 'en' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page.title ? page.title + ' | ' : '' %><%= config.title %></title>
+  <%- meta_generator() %>
+  <%- open_graph({twitter_card: 'summary'}) %>
+  <link rel="icon" href="<%= url_for('/egg.svg') %>" type="image/svg+xml">
+  <% if (theme.feed_path) { %>
+    <link rel="alternate" type="application/atom+xml" href="<%= url_for(theme.feed_path) %>" title="Atom feed">
+  <% } %>
+  <link rel="stylesheet" href="<%= url_for('/css/main.css') %>">
+  <script src="<%= url_for('/js/main.js') %>" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="<%= url_for('/') %>">
+    <svg aria-hidden="true" width="26" height="30" viewBox="0 0 26 30" fill="none">
+    <path d="M15 2C9 1 2 12 2 18s5 10 11 10 11-4 11-11C24 11 21 3 15 2Z" stroke="currentColor" stroke-width="1.8"/>
+    <circle cx="12" cy="18" r="5.2" fill="var(--accent)"/>
+  </svg>
+    <span><%= config.title %> <span class="brand-accent"><%= theme.brand_accent %></span></span>
+  </a>
+  <nav aria-label="Main navigation">
+    <%- partial('_partial/links', { links: theme.navigation }) %>
+  </nav>
+</header>
+<main id="content"><%- body %></main>
+<footer class="site-footer">
+  <%- partial('_partial/links', { links: theme.footer }) %>
+</footer>
+</body>
+</html>

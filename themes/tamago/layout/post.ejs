@@ -1,0 +1,49 @@
+<article>
+  <header class="article-header post-header">
+    <div class="meta">
+      <% if (page.categories.length) { %>
+        <span class="category-path"><% page.categories.each(function(category, index) { %>
+        <% if (index) { %> / <% } %>
+        <a href="<%- url_for(category.path) %>"><%= category.name %></a>
+        <% }) %></span>
+      <% } %>
+      <time datetime="<%= date(page.date, 'YYYY-MM-DD') %>"><%= date(page.date, 'DD MMM YYYY') %></time>
+    </div>
+    <h1><%= page.title %></h1>
+  </header>
+
+  <% if (page.cover) {
+    const coverPath = /^(?:https?:)?\/\//i.test(page.cover) ? page.cover : url_for(page.cover.startsWith('/') ? page.cover : page.path + page.cover);
+  %>
+    <figure class="post-cover"><a href="<%= coverPath %>" aria-label="Open cover image for <%= page.title %>"><img src="<%= coverPath %>" alt="" loading="eager"></a></figure>
+  <% } %>
+
+  <% const headingCount = (page.content.match(/<h[23]\b/gi) || []).length; %>
+  <% if (page.toc === true || (page.toc !== false && headingCount >= 4)) { %>
+    <aside class="toc-position" aria-label="Article contents">
+      <details class="article-toc">
+        <summary>On this page</summary>
+        <%- toc(page.content, { list_number: false }) %>
+      </details>
+    </aside>
+  <% } %>
+
+  <div class="article-content"><%- page.content %></div>
+  <% if (page.tags && page.tags.length) { %>
+    <div class="tags" aria-label="Tags"><% page.tags.each(function(tag) { %><a href="<%- url_for(tag.path) %>">#<%= tag.name %></a> <% }) %></div>
+  <% } %>
+  <% if (Array.isArray(page.related) && page.related.length) { %>
+    <nav class="related-posts" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related reading</h2>
+      <ul>
+        <% page.related.forEach(function(post) { %>
+          <li>
+            <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+            <% if (post.note) { %><p><%= post.note %></p><% } %>
+          </li>
+        <% }) %>
+      </ul>
+    </nav>
+  <% } %>
+  <nav class="article-end" aria-label="Article navigation"><a href="#top">↑ Back to top</a><a href="<%= url_for('/archives/') %>">Browse archive →</a></nav>
+</article>

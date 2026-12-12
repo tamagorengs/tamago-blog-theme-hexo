@@ -1,0 +1,11 @@
+node_modules/
+public/
+db.json
+.draft-db.json
+source/_drafts/
+.deploy*/
+.env*
+.DS_Store
+Thumbs.db
+*.log
+*.zip

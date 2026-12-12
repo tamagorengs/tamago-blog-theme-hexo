@@ -1,0 +1,6 @@
+<section class="intro">
+  <h1><%= theme.intro %></h1>
+  <p><%= theme.description %></p>
+</section>
+<section aria-labelledby="posts-heading"><div class="section-heading"><h2 id="posts-heading">Recent posts</h2><a href="<%= url_for('/archives/') %>">All posts →</a></div><%- partial('_partial/post-list', {posts: page.posts}) %></section>
+<%- partial('_partial/pagination') %>

@@ -1,0 +1,1 @@
+<article><header class="article-header"><h1><%= page.title %></h1></header><div class="article-content"><%- page.content %><% if (page.type === 'categories') { %><%- list_categories() %><% } %><% if (page.type === 'tags') { %><%- list_tags() %><% } %></div></article>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" width="1440" height="720">
+  <title>First light at the lake</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#39486b"/><stop offset=".45" stop-color="#b18991"/><stop offset="1" stop-color="#ffcb83"/>
+    </linearGradient>
+    <linearGradient id="lake" x2="0" y2="1">
+      <stop stop-color="#ad9092"/><stop offset="1" stop-color="#33435c"/>
+    </linearGradient>
+    <path id="fir" d="M0 0l-13 50 7-3-16 36 10-4-17 40 24-5v18H5v-18l24 5-17-40 10 4-16-36 7 3Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1440v460H0z"/>
+  <circle cx="881" cy="281" r="109" fill="#ffdf93"/>
+  <path fill="#f9c09d" opacity=".5" d="M0 203l466-7 115 7zm920 29 234-11 190 11zm-202 64 129-6 94 6z"/>
+  <path fill="#876f85" d="M0 279l180-62 123 46 59-17 200 71 120-70 110 86 81 19 119-49 141-115 116 71 191-112v310H0Z"/>
+  <path fill="#555775" d="M0 130l177 85 123 81 92-21 240 109 152-35 165 52 197-103 70 13 224-153v299H0Z"/>
+  <path fill="#344362" d="M0 262l237 32 222 86 137 10 158 66H0zm1440 21-211 58-127 60-213 54h551Z"/>
+  <path fill="url(#lake)" d="M0 445h1440v275H0z"/>
+  <path stroke="#ffca89" stroke-width="5" stroke-linecap="round" opacity=".9" d="M803 449h154m-113 9h83m-121 13h130m-96 14h51m10 0h30m-132 15h112m-85 16h128m-96 18h42m-106 23h100m26 0h24m-92 33h65m-102 41h58"/>
+  <path d="M0 395l131 5 182 78 235 47H0zm1440-24-134 41-158 45 292 6z" fill="#1f304a"/>
+  <g fill="#142236">
+    <path d="M0 477q220 74 388 167l280 76H0zm1440 80-172 52-195 111h367z"/>
+    <use href="#fir" transform="translate(87 202) scale(3)"/><use href="#fir" transform="translate(196 354) scale(1.9)"/>
+    <use href="#fir" transform="translate(246 415) scale(1.5)"/><use href="#fir" transform="translate(340 514)"/>
+    <use href="#fir" transform="translate(1360 339) scale(2.4)"/><use href="#fir" transform="translate(1252 493) scale(1.4)"/>
+  </g>
+  <path fill="none" stroke="#33324c" stroke-width="4" stroke-linecap="round" d="M525 136q13-1 23 10 9-12 24-13m33-25q10 0 17 7 8-9 19-10m-44 65q7 0 12 5 4-6 13-7"/>
+</svg>

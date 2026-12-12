@@ -1,0 +1,14 @@
+brand_accent: notebook
+intro: A place to think out loud.
+description: A sample journal and a field guide to writing with Tamago.
+navigation:
+  archive: /archives/
+  categories: /categories/
+  links: /links/
+  about: /about/
+  feed: /atom.xml
+footer:
+  home: /
+  archive: /archives/
+  feed: /atom.xml
+feed_path: /atom.xml
